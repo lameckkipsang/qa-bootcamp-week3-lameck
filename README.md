@@ -12,6 +12,12 @@ This is your starting point for Week 3. Create your own copy with **Use this tem
 | `src/` | Code you will test: `chatbot/` (a returns-policy chatbot) and `agent/` (a customer-support agent). Treat both as black boxes: test them through their functions and don't read their code. |
 | `tests/` | Your pytest tests. `test_setup.py` checks your environment is ready. |
 
+## Week 3 Day 12: SQL Data Quality and Python Basics
+
+* **sql/data-quality.sql:** Runs five core SQL data quality validation checks plus a stretch query against shop.db to catch invalid prices, missing customer links, broken order items, non-positive quantities, empty orders and mismatched order totals.
+* **python_basics/:** Contains introductory Python scripts covering functions (`functions.py`), branching logic (`conditionals.py`) and dictionary operations (`dictionaries.py`).
+* **src/profile_validator.py:** Ports the TypeScript profile notification validator into Python using safe dictionary `.get()` lookups and `isinstance()` checks so missing or null settings return `False` without raising errors.
+
 ## You need
 
 Python 3.9 or newer. Check with `python3 --version` (on Windows: `python --version`).
