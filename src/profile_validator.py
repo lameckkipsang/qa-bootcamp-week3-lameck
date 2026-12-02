@@ -30,6 +30,7 @@ def is_notified(user: dict) -> bool:
     settings = user.get("settings")
     if not isinstance(settings, dict):
         return False
+    # Converts the value to True or False: truthy values (like True or "enabled") become True and False, None, 0, or missing values become False.
     return bool(settings.get("notifications", False))
 
 
