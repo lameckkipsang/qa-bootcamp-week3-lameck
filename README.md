@@ -1,6 +1,6 @@
 # QA Bootcamp: Week 3 starter
 
-This is your starting point for Week 3. Create your own copy with **Use this template**, then clone your copy.
+This repository holds my Week 3 work for the QA Bootcamp. It covers SQL data quality checks, Python basics and automated pytest testing against a hardware shop database.
 
 ## What's in here
 
@@ -17,6 +17,29 @@ This is your starting point for Week 3. Create your own copy with **Use this tem
 * **sql/data-quality.sql:** Runs five core SQL data quality validation checks plus a stretch query against shop.db to catch invalid prices, missing customer links, broken order items, non-positive quantities, empty orders and mismatched order totals.
 * **python_basics/:** Contains introductory Python scripts covering functions (`functions.py`), branching logic (`conditionals.py`) and dictionary operations (`dictionaries.py`).
 * **src/profile_validator.py:** Ports the TypeScript profile notification validator into Python using safe dictionary `.get()` lookups and `isinstance()` checks so missing or null settings return `False` without raising errors.
+
+## Week 3 Day 13: Running Tests and Test File Coverage
+
+### Running Tests
+
+Run the full pytest suite from the project root with `pytest -v`, or run the database quality checks directly with `pytest tests/test_shop_data.py -v`.
+
+```bash
+pytest -v
+pytest tests/test_shop_data.py -v
+```
+
+Because `pytest.ini` puts `src` on the path, your tests can import the code directly:
+
+```python
+from chatbot import ask, all_answers
+from agent import run_agent
+```
+
+### Test File Coverage
+
+* **tests/conftest.py:** Provides shared fixtures including the `cart` fixture and the read-only `db` fixture connected to `data/shop.db`.
+* **tests/test_shop_data.py:** Runs automated SQL data-quality checks against `data/shop.db` for customer order references, unique customer emails, order item quantities, product stock levels and order line items.
 
 ## You need
 
@@ -48,17 +71,4 @@ Install the packages:
 
 ```bash
 pip install -r requirements.txt
-```
-
-## Run the tests
-
-```bash
-pytest
-```
-
-You should see `1 passed`. Because `pytest.ini` puts `src` on the path, your tests can import the code directly:
-
-```python
-from chatbot import ask, all_answers
-from agent import run_agent
 ```
