@@ -41,6 +41,10 @@ from agent import run_agent
 * **tests/conftest.py:** Provides shared fixtures including the `cart` fixture and the read-only `db` fixture connected to `data/shop.db`.
 * **tests/test_shop_data.py:** Runs automated SQL data-quality checks against `data/shop.db` for customer order references, unique customer emails, order item quantities, product stock levels and order line items.
 
+## Week 3 Day 14
+
+`pytest` runs the regression tests in `tests/` and `pytest experiments/` runs today's experiments.
+
 ## You need
 
 Python 3.9 or newer. Check with `python3 --version` (on Windows: `python --version`).
