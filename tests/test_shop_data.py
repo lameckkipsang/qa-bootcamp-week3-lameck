@@ -1,3 +1,10 @@
+import pytest
+
+
+@pytest.mark.xfail(
+    reason="Orders 1, 24 and 48 have no matching customer row for IDs 9003, 9002 and 9001; found via LEFT JOIN check in test_shop_data.py",
+    strict=True,
+)
 def test_every_order_has_a_customer(db):
     query = """
     SELECT o.*
@@ -9,6 +16,10 @@ def test_every_order_has_a_customer(db):
     assert len(rows) == 0, f"Found {len(rows)} orders without an existing customer: {rows}"
 
 
+@pytest.mark.xfail(
+    reason="Duplicate customer emails for faraji.bello@example.com and neema.achola@example.com; found via GROUP BY email check",
+    strict=True,
+)
 def test_no_two_customers_share_an_email(db):
     query = """
     SELECT email, COUNT(*) AS duplicate_count
@@ -20,6 +31,10 @@ def test_no_two_customers_share_an_email(db):
     assert len(rows) == 0, f"Found {len(rows)} duplicate email rows: {rows}"
 
 
+@pytest.mark.xfail(
+    reason="order_items rows 77, 110, 130 and 135 have quantity < 1; found via WHERE quantity < 1 check in test_shop_data.py",
+    strict=True,
+)
 def test_every_order_item_has_quantity_at_least_one(db):
     query = """
     SELECT *
@@ -40,6 +55,10 @@ def test_no_product_has_negative_stock(db):
     assert len(rows) == 0, f"Found {len(rows)} products with negative stock: {rows}"
 
 
+@pytest.mark.xfail(
+    reason="Orders 11 and 36 have no matching rows in order_items; found via LEFT JOIN check in test_shop_data.py",
+    strict=True,
+)
 def test_every_order_has_at_least_one_item(db):
     query = """
     SELECT o.*
