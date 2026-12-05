@@ -41,6 +41,12 @@ from profile_validator import is_notified
             False,
         ),
     ],
+    ids=[
+        "notifications_on",
+        "no_settings",
+        "empty_settings",
+        "notifications_off",
+    ],
 )
 def test_is_notified(user, expected):
     assert is_notified(user) is expected
